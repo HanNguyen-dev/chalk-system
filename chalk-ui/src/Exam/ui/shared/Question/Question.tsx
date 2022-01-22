@@ -25,8 +25,11 @@ export default function QuestionComponent(props: { question: Question, onChange:
             name="radio-buttons-group"
             onChange={handler}
           >
-            { props.question.options.map(option =>
-                <FormControlLabel key={option.id} value={option.id} control={<Radio />} label={option.label} />) }
+            {props.question.orderOfOptions.map(optionId =>
+                <FormControlLabel key={props.question.options[optionId].id}
+                                  value={props.question.options[optionId].id}
+                                  control={<Radio />}
+                                  label={props.question.options[optionId].label} />) }
           </RadioGroup>
         </FormControl>);
         break;
@@ -42,7 +45,7 @@ export default function QuestionComponent(props: { question: Question, onChange:
           <div className={'input-box'}>
             <TextField id="outlined-basic"
                        label="Answer"
-                       value={props.question.options[0].label}
+                       value={props.question.options[props.question.orderOfOptions[0]].label}
                        variant="outlined" onChange={handler}/>
           </div>
         );

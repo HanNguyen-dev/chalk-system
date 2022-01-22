@@ -2,80 +2,84 @@
   "1": {
     "id": "1",
     "label": "What does RISC stand for?",
-    "options": [
-      {
+    "orderOfOptions": [ "A", "B", "C" ],
+    "options": {
+      "A": {
         "id": "A",
         "label": "Rest Interface System Computer"
       },
-      {
+      "B": {
         "id": "B",
         "label": "Row Inline Style CSS"
       },
-      {
+      "C": {
         "id": "C",
         "label": "Reduced Instruction Set Computer"
       }
-    ],
+    },
     "answers": [],
     "controlType": "RADIO"
   },
   "2": {
     "id": "2",
     "label": "Select all examples of ISA",
-    "options": [
-      {
+    "orderOfOptions": [ "A", "B", "C", "D", "E" ],
+    "options": {
+      "A": {
         "id": "A",
         "label": "Arm64"
       },
-      {
+      "B": {
         "id": "B",
         "label": "AMD"
       },
-      {
+      "C": {
         "id": "C",
         "label": "Compaq"
       },
-      {
+      "D": {
         "id": "D",
         "label": "MIPS"
       },
-      {
+      "E": {
         "id": "E",
         "label": "SPARC"
       }
-    ],
+    },
     "answers": [],
     "controlType": "CHECKBOX"
   },
   "3": {
     "id": "3",
     "label": "Who develop the x86 ISA?",
-    "options": [
-      {
+    "orderOfOptions": [ "A", "B", "C" ],
+    "options": {
+      "A": {
         "id": "A",
         "label": "Microsoft"
       },
-      {
+      "B": {
         "id": "B",
         "label": "Intel"
       },
-      {
+      "C": {
         "id": "C",
         "label": "Compaq"
       }
-    ],
+    },
     "answers": [],
     "controlType": "RADIO"
   },
   "4": {
     "id": "4",
     "label": "Who created the World Wide Web (WWW)?",
-    "options": [
-      {
+    "orderOfOptions": [ "A" ],
+    "options": {
+      "A": {
         "id": "A",
         "label": ""
       }
-    ],
+    },
     "answers": [],
     "controlType": "INPUT"
   }

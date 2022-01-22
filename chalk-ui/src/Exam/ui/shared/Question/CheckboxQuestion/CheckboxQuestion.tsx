@@ -5,15 +5,15 @@ import { Question } from "../../../../domain/question.model";
 
 
 export default function CheckboxQuestion(props: { question: Question, onChange: any }) {
-
+  const options = props.question.options;
   return (
     <FormGroup>
-      {props.question.options.map(option => (
-        <FormControlLabel key={option.id}
+      {props.question.orderOfOptions.map(optionId => (
+        <FormControlLabel key={options[optionId].id}
                           control={<Checkbox
-                                      checked={props.question.answers.includes(option.id)}
-                                      name={option.id}
-                                      onChange={(event) => props.onChange(event.target.name)}/>} label={option.label} />
+                                      checked={props.question.answers.includes(options[optionId].id)}
+                                      name={options[optionId].id}
+                                      onChange={(event) => props.onChange(event.target.name)}/>} label={options[optionId].label} />
       ))}
     </FormGroup>
   );

@@ -31,8 +31,8 @@ const examSlice = createSlice({
       const question = state.exam[action.payload.questionId];
       switch (question.controlType) {
         case CONTROL_TYPE.INPUT:
-          question.options[0].label = action.payload.option;
-          question.answers = action.payload.option ? [question.options[0].id] : [];
+          question.options[question.orderOfOptions[0]].label = action.payload.option;
+          question.answers = action.payload.option ? [question.orderOfOptions[0]] : [];
           break;
         case CONTROL_TYPE.CHECKBOX:
           const index = question.answers.indexOf(action.payload.option);

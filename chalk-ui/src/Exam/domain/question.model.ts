@@ -1,7 +1,8 @@
 export interface Question {
   id: string;
   label: string;
-  options: Option[];
+  orderOfOptions: string[];
+  options: { [key: string]: Option };
   controlType: CONTROL_TYPE;
   answers: string[];
 }
