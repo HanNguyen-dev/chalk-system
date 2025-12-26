@@ -5,7 +5,10 @@ import Divider from '@mui/material/Divider';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import IconButton from '@mui/material/IconButton';
+import Button from '@mui/material/Button';
 import QuestionOverview from './QuestionOverview/QuestionOverview';
+import { useAppDispatch } from '../../../app/hooks';
+import { reset } from '../../features/exam-slice';
 
 export const DrawerHeader = styled('div')(({ theme }) => ({
   display: 'flex',
@@ -20,10 +23,11 @@ export function SideBar(props: { drawerWidth: number,
                                  theme: Theme,
                                  open: boolean,
                                  onChange: any }) {
+  const dispatch = useAppDispatch();
 
-  const handleClick = () => {
-    props.onChange();
-  }
+  const handleClick = () => props.onChange();
+
+  const resetClick = () => dispatch(reset());
 
   return (
     <Drawer
@@ -47,6 +51,7 @@ export function SideBar(props: { drawerWidth: number,
     <Divider />
       <QuestionOverview />
     <Divider />
+    <Button size="large" onClick={resetClick}>Reset</Button>
   </Drawer>
   );
 }

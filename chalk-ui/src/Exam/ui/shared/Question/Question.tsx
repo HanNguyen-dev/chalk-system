@@ -1,4 +1,4 @@
-import { CONTROL_TYPE, Question } from "../../../domain/question.model";
+import { CONTROL_TYPE, Question, QuestionOption } from '../../../domain/question.model';
 import Typography from '@mui/material/Typography';
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
@@ -11,7 +11,7 @@ import './Question.css';
 
 export default function QuestionComponent(props: { question: Question, onChange: any }) {
 
-  const handler = (event: React.ChangeEvent<HTMLInputElement>) => props.onChange(event.target.value);
+  const handler = (event: React.ChangeEvent<HTMLInputElement>) => props.onChange([ { questionId: props.question.id, option: event.target.value } ]);
 
   function renderQuestion() {
     let result;

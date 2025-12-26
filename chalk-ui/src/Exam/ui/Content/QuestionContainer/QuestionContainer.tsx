@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from '../../../../app/hooks';
 import { selectCurrentQuestion, selectIsFirstQuestion, selectIsLastQuestion } from '../../../features/exam-selector';
 import { answerQuestion, nextQuestion, previousQuestion } from '../../../features/exam-slice';
 import Question from '../../shared/Question/Question';
+import { QuestionOption } from '../../../domain/question.model';
 
 export default function QuestionContainer() {
   const question = useAppSelector(selectCurrentQuestion);
@@ -24,8 +25,8 @@ export default function QuestionContainer() {
   const proceedButton = isLast ? <Button size="large">Submit</Button> :
                                  <Button size="large" onClick={nextHandler}>Next</Button>;
 
-  const answerHandler = (answer: string) => {
-    dispatch(answerQuestion({ questionId: question.id, option: answer }));
+  const answerHandler = (answers: QuestionOption[]) => {
+    dispatch(answerQuestion(answers));
   }
 
   return (

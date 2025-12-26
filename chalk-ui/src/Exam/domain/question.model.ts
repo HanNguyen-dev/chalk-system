@@ -9,6 +9,7 @@ export interface Question {
 export interface Option {
   id: string;
   label: string;
+  question?: Question;
 }
 
 export interface QuestionOption {

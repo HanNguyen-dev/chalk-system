@@ -13,7 +13,7 @@ export default function CheckboxQuestion(props: { question: Question, onChange: 
                           control={<Checkbox
                                       checked={props.question.answers.includes(String(index))}
                                       value={index}
-                                      onChange={(event) => props.onChange(event.target.value)}/>} label={option.label} />
+                                      onChange={(event) => props.onChange([{ questionId: props.question.id, option: event.target.value }])}/>} label={option.label} />
       ))}
     </FormGroup>
   );
